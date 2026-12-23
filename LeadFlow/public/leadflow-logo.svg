@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none">
+  <rect width="40" height="40" rx="10" fill="#18181C" />
+  <rect x="0.75" y="0.75" width="38.5" height="38.5" rx="9.25" stroke="url(#lf-border)" stroke-width="1.5" />
+  <path d="M10.5 26.5L17.5 19.5L22 24L29.5 13.5" stroke="url(#lf-line)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M24 13.5H29.5V19" stroke="#FFB347" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+  <defs>
+    <linearGradient id="lf-border" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FF7A1A" />
+      <stop offset="1" stop-color="#FFB347" stop-opacity="0.35" />
+    </linearGradient>
+    <linearGradient id="lf-line" x1="10" y1="26" x2="30" y2="13" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FF7A1A" />
+      <stop offset="1" stop-color="#FFB347" />
+    </linearGradient>
+  </defs>
+</svg>
