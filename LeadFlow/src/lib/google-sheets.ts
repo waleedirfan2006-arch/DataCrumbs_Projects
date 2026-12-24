@@ -16,13 +16,30 @@ export class GoogleSheetsError extends Error {
   }
 }
 
+
 function getGoogleAuth() {
   const scopes = ["https://www.googleapis.com/auth/spreadsheets.readonly"];
+
+  // Vercel authentication using environment variables
+  const clientEmail = process.env.GOOGLE_SERVICE_ACCOUNT_EMAIL?.trim();
+  const privateKey = process.env.GOOGLE_PRIVATE_KEY?.replace(/\\n/g, "\n");
+
+  if (clientEmail && privateKey) {
+    return new google.auth.GoogleAuth({
+      credentials: {
+        client_email: clientEmail,
+        private_key: privateKey,
+      },
+      scopes,
+    });
+  }
+
+  // Local development using service-account.json
   const credentialsEnv = process.env.GOOGLE_APPLICATION_CREDENTIALS?.trim();
 
   if (!credentialsEnv) {
     throw new GoogleSheetsError(
-      "GOOGLE_APPLICATION_CREDENTIALS is not configured. Set it in .env.local (e.g. GOOGLE_APPLICATION_CREDENTIALS=./service-account.json).",
+      "Google credentials are not configured.",
       500,
       "MISSING_CREDENTIALS"
     );
@@ -34,7 +51,7 @@ function getGoogleAuth() {
 
   if (!fs.existsSync(resolvedKeyPath)) {
     throw new GoogleSheetsError(
-      "Service account JSON file was not found at the path specified by GOOGLE_APPLICATION_CREDENTIALS.",
+      "Service account JSON file was not found.",
       500,
       "CREDENTIALS_FILE_NOT_FOUND"
     );
